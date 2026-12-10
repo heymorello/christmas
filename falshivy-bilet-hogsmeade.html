@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d26">
+<title>Фальшивый билет | Рождественская ярмарка Хогсмида</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Marck+Script&display=swap');
+
+:root {
+  --gold: #d7b76b;
+  --gold-light: #f5df9e;
+  --green: #163d30;
+  --deep: #091b19;
+  --red: #7d2929;
+  --cream: #f3e5c4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 30%, #244b3b 0%, #102d26 45%, #071714 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .65;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+header {
+  padding: 22px 18px 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.header-top {
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.logo {
+  font-size: clamp(32px, 6vw, 55px);
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  margin: 8px 0 0;
+  text-shadow: 0 0 22px #d7b76b45;
+}
+
+.subtitle {
+  font-family: 'Marck Script', cursive;
+  font-size: 23px;
+  color: #d9c99c;
+  margin-top: -3px;
+}
+
+.ornament {
+  margin: 15px auto;
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 10px;
+}
+
+main {
+  width: min(760px, 94%);
+  margin: 15px auto 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.panel {
+  background: linear-gradient(145deg, #16372c, #10271f);
+  border: 1px solid #b99b5b;
+  outline: 1px solid #b99b5b55;
+  outline-offset: 5px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 15px 55px #0008;
+  position: relative;
+}
+
+.panel::before, .panel::after {
+  content: "✦";
+  color: var(--gold);
+  position: absolute;
+  font-size: 22px;
+  top: 10px;
+}
+.panel::before { left: 12px; }
+.panel::after { right: 12px; }
+
+h2 {
+  font-size: clamp(27px, 5vw, 39px);
+  font-weight: 500;
+  color: var(--gold-light);
+  margin: 5px 0 12px;
+}
+
+.description {
+  max-width: 510px;
+  margin: 0 auto;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #e6d9bb;
+}
+
+.elf {
+  font-size: 65px;
+  margin: 12px auto;
+  filter: drop-shadow(0 0 15px #d7b76b35);
+  animation: elfFloat 3s ease-in-out infinite;
+}
+
+@keyframes elfFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+.gold-text { color: var(--gold-light); }
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.stat {
+  min-width: 90px;
+  color: #c8b98f;
+  font-size: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 29px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+button {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  cursor: pointer;
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #e5ca83, #b88d43);
+  color: #1c271c;
+  border: 1px solid #f4df9e;
+  padding: 13px 35px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .25s;
+  box-shadow: 0 5px 20px #0004;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #d7b76b40;
+}
+
+.main-btn:disabled, .secondary-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid #b99b5b;
+  padding: 12px 23px;
+  font-size: 19px;
+  transition: .2s;
+}
+
+.secondary-btn:hover { background: #ffffff10; }
+
+.rules {
+  margin: 27px auto 0;
+  max-width: 480px;
+  border-top: 1px solid #b99b5b55;
+  padding-top: 17px;
+  color: #cbbf9e;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.hidden { display: none !important; }
+
+.nick-wrap {
+  max-width: 330px;
+  margin: 20px auto;
+  text-align: left;
+}
+
+.nick-wrap label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 19px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.nick-wrap input {
+  width: 100%;
+  padding: 13px;
+  background: #0c211b;
+  color: var(--cream);
+  border: 1px solid #b99b5b;
+  font-family: inherit;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+}
+
+.nick-wrap input:focus {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px #d7b76b30;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: var(--gold-light);
+}
+
+.bank {
+  border: 1px solid #b99b5b;
+  background: #0c211b;
+  padding: 8px 18px;
+  font-size: 18px;
+}
+
+.bank strong {
+  font-size: 25px;
+  color: var(--gold-light);
+}
+
+.ticket-area {
+  min-height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  margin: 15px 0 22px;
+}
+
+.ticket {
+  width: min(270px, 75vw);
+  height: 190px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.2,.8,.2,1);
+}
+
+.ticket.flipped { transform: rotateY(180deg); }
+
+.ticket-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.ticket-back {
+  background: repeating-linear-gradient(45deg, #174331, #174331 8px, #1d503c 8px, #1d503c 16px);
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 7px #d7b76b33, 0 8px 30px #0007;
+}
+
+.ticket-back::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #d7b76b99;
+}
+
+.ticket-back .symbol {
+  font-size: 62px;
+  color: var(--gold-light);
+  text-shadow: 0 0 20px #d7b76b66;
+}
+
+.ticket-back small {
+  color: #e7d5a5;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.ticket-front {
+  transform: rotateY(180deg);
+  background: #f0dfb9;
+  color: #293729;
+  padding: 14px;
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 7px #b58b47;
+}
+
+.ticket-front::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed #82632f;
+}
+
+.ticket-front .ticket-result {
+  font-size: 32px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.ticket-front .ticket-sub {
+  font-size: 16px;
+  z-index: 1;
+}
+
+.ticket-front.fake {
+  background: #242323;
+  color: #e2bd76;
+  border-color: #9c3333;
+  box-shadow: inset 0 0 0 7px #752b2b;
+}
+
+.ticket-front.fake::before { border-color: #a64b4b; }
+.ticket-front.fake .ticket-result { color: #e44a42; }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.message {
+  min-height: 58px;
+  font-size: 21px;
+  color: var(--gold-light);
+  margin: 12px auto;
+  line-height: 1.4;
+}
+
+.progress {
+  height: 5px;
+  background: #ffffff20;
+  margin: 17px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width .4s;
+}
+
+.danger { animation: danger .5s ease-in-out 2; }
+
+@keyframes danger {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.success-glow { animation: glow 1.5s ease-in-out infinite alternate; }
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #d7b76b; }
+  to { text-shadow: 0 0 30px #f5df9e, 0 0 50px #d7b76b; }
+}
+
+.sound-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  border: 1px solid #b99b5b;
+  background: #10271f;
+  color: var(--gold-light);
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #8d987d;
+  padding: 0 15px 25px;
+  font-size: 15px;
+}
+
+@media(max-width:500px) {
+  .panel { padding: 25px 14px; }
+  .stats { gap: 15px; }
+  .ticket-area { min-height: 235px; }
+  .ticket { height: 165px; }
+  .main-btn { width: 100%; }
+  .controls { flex-direction: column; }
+  .controls button { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow"></div>
+<button class="sound-toggle" id="soundToggle" title="Звук включён" aria-label="Включить или выключить звук">♫</button>
+
+<header>
+  <div class="header-top">Рождественская ярмарка · Хогсмид</div>
+  <div class="logo">ФАЛЬШИВЫЙ БИЛЕТ</div>
+  <div class="subtitle">Игра на удачу и немного на жадность</div>
+  <div class="ornament">✦ ❄ ✦ ❄ ✦</div>
+</header>
+
+<main>
+  <!-- Главный экран -->
+  <section class="panel" id="welcome">
+    <div class="elf">🧝</div>
+    <h2>Осторожно, эльф Альт!</h2>
+    <p class="description">
+      Говорят, на рождественской ярмарке появились особенные билетики.
+      Некоторые из них настоящие, а некоторые... лучше бы тебе их не находить.
+    </p>
+    <p class="description">
+      Переворачивай билеты, забирай удачу в свой банк,
+      но не дай жадности погубить тебя!
+    </p>
+
+    <div class="nick-wrap">
+      <label for="playerNick">Как тебя зовут на ярмарке?</label>
+      <input id="playerNick" type="text" maxlength="30" minlength="2"
+             placeholder="Введи свой ник..." autocomplete="nickname">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>20</strong>билетов максимум</div>
+      <div class="stat"><strong>50%</strong>шанс пройти все 20</div>
+      <div class="stat"><strong>3</strong>попытки в сутки</div>
+    </div>
+
+    <button class="main-btn" id="startBtn">Начать игру</button>
+
+    <div class="rules">
+      ✦ Каждый подлинный билет пополняет твой банк.<br>
+      ✦ Можно остановиться и сохранить выигрыш.<br>
+      ✦ Фальшивый билет уничтожит весь твой банк.<br>
+      ✦ У тебя только три попытки в сутки.
+    </div>
+  </section>
+
+  <!-- Игровой экран -->
+  <section class="panel hidden" id="game">
+    <div class="game-info">
+      <span>Попытка <strong id="attemptNumber">1</strong> из 3</span>
+      <span class="bank">Твой банк: <strong id="bankCount">0</strong> / 20</span>
+    </div>
+
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+    <h2 id="gameTitle">Выбери свой билет</h2>
+    <p class="description" id="gameDescription">
+      Ну что, рискнёшь? Альт уже приготовил свои сюрпризы.
+    </p>
+
+    <div class="ticket-area">
+      <div class="ticket" id="ticket">
+        <div class="ticket-face ticket-back">
+          <div class="symbol">✦</div>
+          <small>HOGSMEADE</small>
+          <small style="margin-top:8px">CHRISTMAS MARKET</small>
+        </div>
+        <div class="ticket-face ticket-front" id="ticketFront">
+          <div class="ticket-result" id="ticketResult"></div>
+          <div class="ticket-sub" id="ticketSub"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message" id="message">Билет ждёт своего часа...</div>
+    <div class="controls" id="controls">
+      <button class="main-btn" id="drawBtn">✦ Перевернуть билет</button>
+    </div>
+  </section>
+
+  <!-- Экран результата -->
+  <section class="panel hidden" id="result">
+    <div class="result-symbol" id="resultSymbol">🎄</div>
+    <h2 id="resultTitle">Игра окончена!</h2>
+    <p class="description" id="resultDescription"></p>
+
+    <div class="stats">
+      <div class="stat"><strong id="resultBank">0</strong>билетов в банке</div>
+      <div class="stat"><strong id="resultDrawn">0</strong>перевёрнуто</div>
+    </div>
+
+    <p class="description gold-text" id="resultExtra"></p>
+    <button class="main-btn" id="againBtn">Вернуться на ярмарку</button>
+  </section>
+</main>
+
+<footer>✦ Хогсмид ждёт тебя. Но Альт не дремлет. ✦</footer>
+
+<script>
+/* ==================================
+   НАСТРОЙКИ ИГРЫ
+================================== */
+
+const API = 'https://script.google.com/macros/s/AKfycbx48fEGwdgn_KCa9vlQi7VhzZorMrqKlHPN-Fy8tXiDpxE3GdxlMuZPclThVjgaJgMvSA/exec';
+
+const MAX_TICKETS = 20;
+const MAX_PLAYS = 3;
+
+let bank = 0;
+let drawn = 0;
+let gameActive = false;
+let currentAttempt = 0;
+let currentGameId = null;
+let playerNick = '';
+let soundEnabled = true;
+let audioContext = null;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+const welcome = $('welcome');
+const game = $('game');
+const result = $('result');
+const ticket = $('ticket');
+const ticketFront = $('ticketFront');
+
+/* ==================================
+   СНЕГ
+================================== */
+
+function createSnow() {
+  const container = $('snow');
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.textContent = Math.random() > .5 ? '❄' : '·';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+    flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+    flake.style.animationDelay = (-Math.random() * 15) + 's';
+    container.appendChild(flake);
+  }
+}
+createSnow();
+
+/* ==================================
+   СВЯЗЬ С GOOGLE APPS SCRIPT
+   Сервер определяет результат билета,
+   ведёт банк и ограничивает число игр.
+================================== */
+
+async function apiRequest(data) {
+  const response = await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  });
+
+  if (!response.ok) {
+    throw new Error('Не удалось связаться с ярмаркой. Попробуй ещё раз.');
+  }
+
+  const answer = await response.json();
+
+  if (answer.error) throw new Error(answer.error);
+  return answer;
+}
+
+/* ==================================
+   ЗВУКОВЫЕ ЭФФЕКТЫ
+================================== */
+
+function getAudio() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioContext.state === 'suspended') audioContext.resume();
+  return audioContext;
+}
+
+function tone(freq, duration, type = 'sine', volume = .08, delay = 0) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + delay + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + duration);
+  } catch (e) {
+    console.log('Audio unavailable');
+  }
+}
+
+function soundFlip() {
+  tone(480, .12, 'triangle', .05);
+  tone(700, .16, 'sine', .035, .08);
+}
+
+function soundWin() {
+  tone(523, .25, 'sine', .07);
+  tone(659, .25, 'sine', .07, .15);
+  tone(784, .4, 'sine', .07, .3);
+  tone(1046, .5, 'sine', .05, .5);
+}
+
+function soundLose() {
+  // Синтезированный злобный смех эльфа Альта
+  tone(180, .25, 'sawtooth', .09);
+  tone(230, .2, 'sawtooth', .08, .22);
+  tone(155, .3, 'sawtooth', .09, .43);
+  tone(110, .5, 'sawtooth', .07, .7);
+}
+
+function soundStop() {
+  tone(660, .2, 'sine', .07);
+  tone(880, .35, 'sine', .07, .18);
+}
+
+$('soundToggle').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  $('soundToggle').textContent = soundEnabled ? '♫' : '♪';
+  $('soundToggle').title = soundEnabled ? 'Звук включён' : 'Звук выключен';
+  if (soundEnabled) soundWin();
+});
+
+/* ==================================
+   УПРАВЛЕНИЕ ЭКРАНАМИ И КНОПКАМИ
+================================== */
+
+function showScreen(screen) {
+  welcome.classList.add('hidden');
+  game.classList.add('hidden');
+  result.classList.add('hidden');
+  screen.classList.remove('hidden');
+}
+
+function setBusy(value) {
+  busy = value;
+  const controls = $('controls');
+  if (controls) {
+    controls.querySelectorAll('button').forEach(button => {
+      button.disabled = value;
+    });
+  }
+  if ($('startBtn')) $('startBtn').disabled = value;
+}
+
+function showError(message) {
+  alert(message || 'Что-то пошло не так. Попробуй ещё раз.');
+}
+
+function updateBank() {
+  $('bankCount').textContent = bank;
+  $('progressFill').style.width = (drawn / MAX_TICKETS * 100) + '%';
+}
+
+function resetTicket() {
+  ticket.classList.remove('flipped');
+  ticketFront.classList.remove('fake');
+  $('ticketResult').textContent = '';
+  $('ticketSub').textContent = '';
+}
+
+/* ==================================
+   НАЧАЛО ИГРЫ
+================================== */
+
+$('startBtn').addEventListener('click', startGame);
+
+async function startGame() {
+  if (busy) return;
+
+  playerNick = $('playerNick').value.trim();
+
+  if (playerNick.length < 2) {
+    showError('Сначала введи свой ник (минимум 2 символа).');
+    $('playerNick').focus();
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const answer = await apiRequest({
+      a: 'start',
+      nick: playerNick
+    });
+
+    currentGameId = answer.id;
+    bank = Number(answer.tickets || 0);
+    drawn = bank;
+    gameActive = true;
+
+    currentAttempt = MAX_PLAYS - Number(answer.left);
+
+    $('attemptNumber').textContent = currentAttempt;
+    updateBank();
+    $('gameTitle').textContent = bank > 0 ? 'Ты продолжаешь игру!' : 'Первый билет...';
+    $('gameDescription').textContent = 'Перед тобой двадцать билетов. Только не торопись.';
+    $('message').textContent = bank > 0
+      ? 'Твой банк сохранён. Продолжим?'
+      : 'Альт внимательно наблюдает за тобой...';
+
+    resetTicket();
+    showScreen(game);
+
+    if (bank > 0) showChoice();
+    else showDrawButton();
+
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    setBusy(false);
+  }
+}
+
+/* ==================================
+   ПЕРЕВОРОТ БИЛЕТА
+================================== */
+
+function showDrawButton() {
+  $('controls').innerHTML = `
+    <button class="main-btn" id="drawBtn">✦ Перевернуть билет</button>
+  `;
+  $('drawBtn').addEventListener('click', drawTicket);
+}
+
+async function drawTicket() {
+  if (!gameActive || busy || drawn >= MAX_TICKETS) return;
+
+  setBusy(true);
+  soundFlip();
+  $('message').textContent = 'Магия решает твою судьбу...';
+
+  try {
+    // Только сервер решает, настоящий билет или фальшивый.
+    const answer = await apiRequest({
+      a: 'flip',
+      id: currentGameId
+    });
+
+    drawn++;
+
+    if (answer.fake) {
+      bank = 0;
+      updateBank();
+      revealFake(answer.burned);
+      return;
+    }
+
+    bank = Number(answer.tickets);
+    updateBank();
+    revealReal(Boolean(answer.done));
+
+  } catch (error) {
+    showError(error.message);
+    $('message').textContent = 'Не удалось перевернуть билет. Попробуй ещё раз.';
+    setBusy(false);
+  }
+}
+
+/* ==================================
+   ПОДЛИННЫЙ БИЛЕТ
+================================== */
+
+function revealReal(done) {
+  ticketFront.classList.remove('fake');
+  $('ticketResult').textContent = '✦ ПОДЛИННЫЙ ✦';
+  $('ticketSub').textContent = 'Этот билет твой!';
+  ticket.classList.add('flipped');
+
+  $('gameTitle').textContent = 'Удача на твоей стороне!';
+  $('message').textContent = 'Ещё один билет отправляется в твой банк!';
+
+  soundWin();
+
+  setTimeout(() => {
+    if (!gameActive) return;
+    setBusy(false);
+
+    if (done || drawn >= MAX_TICKETS) finishGame('maximum');
+    else showChoice();
+  }, 900);
+}
+
+/* ==================================
+   ФАЛЬШИВЫЙ БИЛЕТ
+================================== */
+
+function revealFake(burned) {
+  ticketFront.classList.add('fake');
+  $('ticketResult').textContent = 'ФАЛЬШИВКА!';
+  $('ticketSub').textContent = 'Привет от эльфа Альта...';
+  ticket.classList.add('flipped');
+
+  $('gameTitle').textContent = 'ПОПАЛСЯ!';
+  $('message').textContent = 'Альт забрал все твои билеты!';
+  game.classList.add('danger');
+
+  soundLose();
+
+  setTimeout(() => {
+    game.classList.remove('danger');
+    setBusy(false);
+    finishGame('fake', burned);
+  }, 1900);
+}
+
+/* ==================================
+   ВЫБОР: ПРОДОЛЖИТЬ ИЛИ ОСТАНОВИТЬСЯ
+================================== */
+
+function showChoice() {
+  $('gameTitle').textContent = 'Продолжим?';
+  $('message').textContent =
+    'В банке уже ' + bank + ' билет(ов). Но впереди ещё ловушки.';
+
+  $('controls').innerHTML = `
+    <button class="main-btn" id="drawBtn">✦ Рискнуть ещё</button>
+    <button class="secondary-btn" id="stopBtn">Забрать выигрыш</button>
+  `;
+
+  $('drawBtn').addEventListener('click', () => {
+    if (busy || !gameActive) return;
+    resetTicket();
+    $('gameTitle').textContent = 'На этот раз повезёт?';
+    $('message').textContent = 'Следующий билет...';
+    showDrawButton();
+  });
+
+  $('stopBtn').addEventListener('click', () => finishGame('stopped'));
+}
+
+/* ==================================
+   ЗАВЕРШЕНИЕ ИГРЫ
+================================== */
+
+async function finishGame(reason, burned = 0) {
+  if (!gameActive || busy) return;
+
+  busy = true;
+  gameActive = false;
+
+  let finalBank = bank;
+
+  if (reason === 'stopped') {
+    try {
+      // Google Apps Script фиксирует выигрыш и меняет статус на «в банке».
+      const answer = await apiRequest({
+        a: 'cash',
+        id: currentGameId
+      });
+      finalBank = Number(answer.tickets);
+
+    } catch (error) {
+      gameActive = true;
+      busy = false;
+      showError(error.message);
+      return;
+    }
+  }
+
+  if (reason === 'fake') finalBank = 0;
+
+  let title = '';
+  let description = '';
+  let symbol = '';
+  let extra = '';
+
+  if (reason === 'fake') {
+    title = 'Альт победил!';
+    description =
+      'Эльф заливается злобным смехом. Все твои билеты сгорели. В этот раз ярмарка осталась без твоего выигрыша.';
+    symbol = '🧝';
+    extra = 'Сгорело билетов: ' + burned + '. В следующий раз будь осторожнее!';
+  } else if (reason === 'stopped') {
+    title = 'Разум победил жадность!';
+    description =
+      'Ты вовремя остановился и сохранил свой выигрыш. Кажется, Альт сегодня остался ни с чем.';
+    symbol = '🎄';
+    extra = 'Твой выигрыш подтверждён: ' + finalBank + ' билетов!';
+    soundStop();
+  } else if (reason === 'maximum') {
+    title = 'НЕВЕРОЯТНО! 20 ИЗ 20!';
+    description =
+      'Ты перевернул все билеты и ни разу не попался на уловку эльфа Альта. Настоящая легенда Хогсмида!';
+    symbol = '🏆';
+    extra = 'Ты забираешь максимальный выигрыш!';
+  }
+
+  $('resultTitle').textContent = title;
+  $('resultDescription').textContent = description;
+  $('resultSymbol').textContent = symbol;
+  $('resultBank').textContent = finalBank;
+  $('resultDrawn').textContent = drawn;
+  $('resultExtra').textContent = extra;
+  $('resultTitle').classList.toggle('success-glow', reason === 'maximum');
+
+  bank = finalBank;
+  busy = false;
+
+  showScreen(result);
+  $('againBtn').textContent = 'Вернуться на ярмарку';
+  $('againBtn').disabled = false;
+}
+
+/* ==================================
+   ВОЗВРАЩЕНИЕ НА ЯРМАРКУ
+================================== */
+
+$('againBtn').addEventListener('click', () => {
+  showScreen(welcome);
+  gameActive = false;
+  currentGameId = null;
+  bank = 0;
+  drawn = 0;
+  $('playerNick').value = playerNick;
+});
+</script>
+</body>
+</html>
