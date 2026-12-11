@@ -658,7 +658,9 @@ footer {
   </div>
   <div class="alt-caption">А Л Ь Т       П О Б Е Д И Л</div>
 </div>
-<audio id="altLaugh" preload="auto"></audio>
+<audio id="altLaugh" preload="auto">
+  <source src="https://heymorello.github.io/christmas/alt-laugh.mp3" type="audio/mpeg">
+</audio>
 <footer></footer>
 
 <script>
@@ -667,8 +669,9 @@ footer {
 ================================== */
 
 const API = 'https://script.google.com/macros/s/AKfycbx48fEGwdgn_KCa9vlQi7VhzZorMrqKlHPN-Fy8tXiDpxE3GdxlMuZPclThVjgaJgMvSA/exec';
-// Добавь ссылку на аудио смеха Альта в ALT_LAUGH_URL.
-const ALT_LAUGH_URL = '';
+const laugh = document.getElementById('altLaugh');
+laugh.currentTime = 0;
+laugh.play();
 
 const MAX_TICKETS = 20;
 
@@ -839,7 +842,7 @@ async function startGame() {
 
     updateBank();
     $('gameTitle').textContent = bank > 0 ? 'Ты продолжаешь игру!' : 'Первый билет...';
-    $('gameDescription').textContent = 'Перед тобой двадцать билетов. Только не торопись.';
+    $('gameDescription').textContent = 'Перед тобой двадцать билетов';
     $('message').textContent = bank > 0
       ? 'Твой банк сохранён. Продолжим?'
       : 'Альт внимательно наблюдает за тобой...';
@@ -869,7 +872,7 @@ function renderTicketGrid() {
     card.dataset.index = String(i);
     card.innerHTML = i < drawn
       ? '<span class="ticket-mark">✦</span><small>ПОДЛИННЫЙ</small>'
-      : '<span class="ticket-mark">✦</span><small>HOGSMEADE</small>';
+      : '<span class="ticket-mark">✦</span><small>ХОГСМИД</small>';
     card.disabled = i < drawn || !gameActive;
     if (!card.disabled) card.addEventListener('click', () => drawTicket(card));
     grid.appendChild(card);
@@ -1016,7 +1019,7 @@ async function finishGame(reason, burned = 0) {
     extra = 'Твой выигрыш подтверждён: ' + finalBank + ' билетов!';
     soundStop();
   } else if (reason === 'maximum') {
-    title = 'НЕВЕРОЯТНО! 20 ИЗ 20!';
+    title = 'Невероятно! 20 из 20!';
     description =
       'Ты перевернул все билеты и ни разу не попался на уловку эльфа Альта. Настоящая легенда Хогсмида!';
     symbol = '🏆';
